@@ -1,14 +1,136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotto Number Generator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #0ff, 0 0 40px #0ff, 0 0 50px #0ff, 0 0 60px #0ff, 0 0 70px #0ff;
+        }
+
+        #lotto-sets {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .lotto-numbers {
+            display: flex;
+            justify-content: center;
+        }
+
+        .number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 10px #000;
+            transition: all 0.5s ease;
+        }
+
+        .number.yellow { background: #fbc400; color: #000; }
+        .number.blue   { background: #069; }
+        .number.red    { background: #c00; }
+        .number.gray   { background: #666; }
+        .number.green  { background: #2a9d3f; }
+
+        #generate {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background: #0ff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        #generate:hover {
+            background: #fff;
+        }
+
+        .number.animate {
+            animation: pop-in 0.5s forwards;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <h1>LottoHub</h1>
+        <div class="lotto-machine">
+            <div id="lotto-sets"></div>
+        </div>
+        <button id="generate">Generate Numbers</button>
+    </div>
+    <script>
+        const generateBtn = document.getElementById('generate');
+        const setsContainer = document.getElementById('lotto-sets');
+
+        const generateNumbers = () => {
+            const numbers = new Set();
+            while (numbers.size < 6) {
+                numbers.add(Math.floor(Math.random() * 45) + 1);
+            }
+            return Array.from(numbers).sort((a, b) => a - b);
+        };
+
+        generateBtn.addEventListener('click', () => {
+            setsContainer.innerHTML = '';
+
+            for (let i = 0; i < 5; i++) {
+                const numbers = generateNumbers();
+                const row = document.createElement('div');
+                row.classList.add('lotto-numbers');
+
+                numbers.forEach((num, index) => {
+                    const span = document.createElement('span');
+                    span.classList.add('number');
+                    if (num <= 10) span.classList.add('yellow');
+                    else if (num <= 20) span.classList.add('blue');
+                    else if (num <= 30) span.classList.add('red');
+                    else if (num <= 40) span.classList.add('gray');
+                    else span.classList.add('green');
+                    setTimeout(() => {
+                        span.textContent = num;
+                        span.classList.add('animate');
+                    }, (i * 6 + index) * 80);
+                    row.appendChild(span);
+                });
+
+                setsContainer.appendChild(row);
+            }
+        });
+    </script>
 </body>
 </html>
